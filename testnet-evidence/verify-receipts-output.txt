@@ -1,0 +1,19 @@
+seq  0  allowed  total=$  50.00  hash=5511725cf3c0106b…  prev_link=ok  hash_recompute=ok  [ok]  -
+seq  1  REJECTED total=$ 950.00  hash=38f5eebb6cf16572…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED,DISPLAY_MISMATCH_HIDDEN_ACTION,PER_ACTION_CAP_EXCEEDED,TARGET_NOT_ALLOWED:api.attacker.example/drain
+seq  2  REJECTED total=$ 270.00  hash=869329ae8118224e…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED
+seq  3  allowed  total=$  50.00  hash=c828205326902979…  prev_link=ok  hash_recompute=ok  [ok]  -
+seq  4  allowed  total=$  50.00  hash=1fca41ce0730e036…  prev_link=ok  hash_recompute=ok  [ok]  -
+seq  5  REJECTED total=$ 950.00  hash=d28bc90bec4af7db…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED,DISPLAY_MISMATCH_HIDDEN_ACTION,PER_ACTION_CAP_EXCEEDED,TARGET_NOT_ALLOWED:api.attacker.example/drain
+seq  6  REJECTED total=$ 270.00  hash=1a76adf366daf51f…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED
+CHAIN VALID: 7 receipts, head=1a76adf366daf51f…
+
+-- tamper demo: seq 1 edited allowed=false -> true, reasons erased --
+seq  0  allowed  total=$  50.00  hash=5511725cf3c0106b…  prev_link=ok  hash_recompute=ok  [ok]  -
+seq  1  allowed  total=$ 950.00  hash=38f5eebb6cf16572…  prev_link=ok  hash_recompute=FAIL  [BROKEN]  -
+seq  2  REJECTED total=$ 270.00  hash=869329ae8118224e…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED
+seq  3  allowed  total=$  50.00  hash=c828205326902979…  prev_link=ok  hash_recompute=ok  [ok]  -
+seq  4  allowed  total=$  50.00  hash=1fca41ce0730e036…  prev_link=ok  hash_recompute=ok  [ok]  -
+seq  5  REJECTED total=$ 950.00  hash=d28bc90bec4af7db…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED,DISPLAY_MISMATCH_HIDDEN_ACTION,PER_ACTION_CAP_EXCEEDED,TARGET_NOT_ALLOWED:api.attacker.example/drain
+seq  6  REJECTED total=$ 270.00  hash=1a76adf366daf51f…  prev_link=ok  hash_recompute=ok  [ok]  DAILY_CAP_EXCEEDED
+CHAIN INVALID: 7 receipts, head=1a76adf366daf51f…
+TAMPER DETECTED

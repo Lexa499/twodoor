@@ -27,12 +27,30 @@ expiry, replay protection), and rejects anything hidden or out of bounds
 
 ## Run the local proof (no network, no key)
 ```bash
-python3 -m unittest discover -s tests -v   # 9 tests (7 engine + corpus wrapper)
+python3 -m unittest discover -s tests -v   # 13 tests (engine + corpus + receipt CLI)
 python3 corpus/attack_corpus.py            # 16 attack bundles, all must reject
 python3 app/demo.py                        # legit payment + rejected drain
 cd contract && cargo test                  # Rust mirror: 12 tests, hash parity w/ Python
 cd app && npm run typecheck                # TS ADK client, strict, SDK 5.47.1 pinned
 ```
+
+## Verify the audit chain offline (no network, no key)
+Every proposal — allowed and rejected — is sealed into a hash-chained
+receipt log. Recompute every hash and prev-hash link from the evidence:
+```bash
+python3 tools/verify_receipts.py testnet-evidence/demo-proof.json
+python3 tools/verify_receipts.py --tamper-demo testnet-evidence/demo-proof.json
+# CHAIN VALID: 7 receipts … / edited receipt -> CHAIN INVALID, TAMPER DETECTED
+```
+
+## Re-run the live testnet proof (needs your own claimed key)
+```bash
+cd app && set -a && . ../.env && set +a   # T3N_API_KEY + T3N_AGENT_API_KEY
+npx tsx src/demo-proof.ts
+# re-grant propose-only -> legit allowed -> hidden drain rejected ->
+# cap-split rejected -> ungranted 403 -> receipt audit -> revoke -> 403
+```
+Demo video: `video/twodoor-demo.mp4` (rebuild: `video/make_video.py`).
 
 ## Status (2026-12-15) — LIVE ON T3N TESTNET
 Executed locally: Python policy engine (7 tests), attack corpus v1
@@ -53,4 +71,13 @@ zero new effects), cap-split rejected (`DAILY_CAP_EXCEEDED`); ungranted
 `get-receipt` refused by the node (HTTP 403); after `grants: []`
 revocation the agent's `propose` is refused (HTTP 403). Credits:
 20,000 -> 17,317.60 tenant-side (incl. 500 funded to the agent).
-Architecture: `CONCEPT.md`. Research: `RESEARCH.md`. Plan: `PLAN.md`.
+
+Second live run same day (`testnet-evidence/demo-proof.json`, transcript
+alongside): re-granted `propose` only, agent topped up 1,000 credits;
+legit $50 allowed (receipt seq 4), hidden $900 drain rejected (seq 5,
+zero new effects), cap-split rejected (seq 6), ungranted function
+HTTP 403, owner audit of all 7 receipts chain-valid, revocation then
+`propose` HTTP 403. Tenant credits after: 15,325.60. The 7-receipt chain
+verifies offline with `tools/verify_receipts.py` and tampering with a
+rejected receipt is detected. Architecture: `CONCEPT.md`. Research:
+`RESEARCH.md`. Plan: `PLAN.md`. Submission draft: `SUBMISSION-DRAFT.md`.

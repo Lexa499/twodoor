@@ -42,11 +42,20 @@
   20,000 -> 17,317.60. NOTE: revocation wiped pre-existing org profile
   grants too (full-document write); re-grant `propose` before the demo
   recording run.
-- **Dec 18–19:** Sealed-secret outbound call to a mock vendor API;
-  revocation + expiry live; receipt verification CLI; README with real
-  contract ID and testnet evidence.
-- **Dec 20:** Publish repo (needs Lexa gas), record demo video from
-  DEMO-SCRIPT, draft DoraHacks submission text (EN + ID for Lexa).
+- **Dec 18–19 — DONE EARLY (2026-12-15):** receipt verification CLI
+  (`tools/verify_receipts.py`, hash-chain recompute + tamper demo, 4 new
+  tests, 13 Python tests total); fresh live demo proof run (re-grant
+  propose-only, legit seq 4, hidden-drain seq 5, cap-split seq 6,
+  ungranted 403, 7-receipt audit, revocation 403; evidence
+  `testnet-evidence/demo-proof.json`; tenant credits 15,325.60 after).
+  Sealed-egress mock-vendor call deliberately skipped: contract imports
+  no HTTP egress by design, and the receipt CLI is the stronger judging
+  artifact.
+- **Dec 20 — DONE EARLY (2026-12-15):** repo published public
+  (github.com/Lexa499/twodoor, Lexa gas given), demo video produced
+  (`video/twodoor-demo.mp4`, performed proof from the live transcript,
+  not uploaded), DoraHacks submission text drafted EN + ID
+  (`SUBMISSION-DRAFT.md`, awaiting Lexa approval).
 - **Dec 21–22:** Submit early (needs Lexa gas: DoraHacks registration/
   submission on her GitHub-linked account). Buffer for platform faults.
 - **Dec 23:** Polish only what judging sees; verify submission surface.
@@ -58,9 +67,9 @@
    private key the SDK needs in env, so she agreed to hand it to the
    Muse workspace as a locked env file, mode 600, gitignored). Claim
    runs separately from this local build work.
-2. Repo publication approval (one word: gas).
+2. Repo publication approval — DONE 2026-12-15 (gas given, repo public).
 3. DoraHacks registration/submission approval (one word: gas; account is
-   her GitHub-linked, already-KYC'd one).
+   her GitHub-linked, already-KYC'd one). **Only touch remaining.**
 Total: **3 touches**, no codes/cards stacked, no phone-side building.
 Demo video is produced Muse-side from the script; she only approves it.
 

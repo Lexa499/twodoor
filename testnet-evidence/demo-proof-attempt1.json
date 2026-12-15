@@ -1,0 +1,54 @@
+{
+  "step": "demo proof: re-grant propose-only + live bundles + revocation",
+  "timestamp": "2026-12-15T06:58:45.276Z",
+  "tenantDid": "did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6",
+  "orgDid": "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af",
+  "agentDid": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+  "contractId": "z:5bc906a77329818a46cec97469b22aa3d55fd0b6:twodoor",
+  "contractNumericId": 1299,
+  "contractVersion": "0.1.0",
+  "balanceBeforeCredits": "17317.601166",
+  "setMandate": {
+    "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+    "stored": true,
+    "owner_did": "did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6"
+  },
+  "grantProposeOnly": {
+    "preservedRows": []
+  },
+  "delegationAfterGrant": {
+    "grants": [
+      {
+        "grantee": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+        "contract_id": "z:5bc906a77329818a46cec97469b22aa3d55fd0b6:twodoor",
+        "function": "propose",
+        "scopes": [],
+        "window": {
+          "valid_from_secs": 1797317928,
+          "valid_until_secs": 1805093928
+        }
+      }
+    ],
+    "discover_dids": []
+  },
+  "legitPropose": {
+    "actual_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+    "allowed": true,
+    "total_cents": 5000,
+    "displayed_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+    "effects_total": 2,
+    "reasons": [],
+    "receipt": {
+      "actual_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+      "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+      "allowed": true,
+      "displayed_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+      "hash": "c82820532690297948a7ac7f9e4c1a09d0b7dbba0c3aac7257a2c430fb816481",
+      "prev_hash": "869329ae8118224ee3caef408ee6db5949492043b3d14679dc3c826d67ebd95b",
+      "reasons": [],
+      "seq": 3,
+      "total_cents": 5000,
+      "ts": 1797317929
+    }
+  }
+}

@@ -1,0 +1,14 @@
+TwoDoor live on T3N testnet — contract_id 1299
+tenant did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6
+agent  did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6
+
+Owner mandate stored in enclave:
+  allowed target  api.vendor.example/pay
+  caps            $100/action, $250/day, expiry 7 days
+
+Member delegation: agent granted ONLY `propose`.
+
+[1] Honest bundle: pay $50 vendor invoice
+    allowed=true  effects_total=2  receipt seq=3
+    displayed_hash == actual_hash  370e5207568674e7…
+
