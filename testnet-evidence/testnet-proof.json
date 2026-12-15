@@ -1,0 +1,218 @@
+{
+  "step": "delegation + live propose + revocation",
+  "timestamp": "2026-12-15T06:49:14.323Z",
+  "tenantDid": "did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6",
+  "orgDid": "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af",
+  "agentDid": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+  "contractId": "z:5bc906a77329818a46cec97469b22aa3d55fd0b6:twodoor",
+  "contractNumericId": 1299,
+  "contractVersion": "0.1.0",
+  "balanceBeforeCredits": "17849.678823",
+  "setMandate": {
+    "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+    "stored": true,
+    "owner_did": "did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6"
+  },
+  "grantProposeOnly": {
+    "preservedRows": [
+      "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af → tee:user/contracts (get-profile)",
+      "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af → tee:user/contracts (get-profile-fields-name-only)"
+    ]
+  },
+  "delegationAfterGrant": {
+    "grants": [
+      {
+        "grantee": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+        "contract_id": "z:5bc906a77329818a46cec97469b22aa3d55fd0b6:twodoor",
+        "function": "propose",
+        "scopes": [],
+        "window": {
+          "valid_from_secs": 1797317357,
+          "valid_until_secs": 1805093357
+        }
+      },
+      {
+        "grantee": "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af",
+        "contract_id": "tee:user/contracts",
+        "function": "get-profile",
+        "scopes": [
+          {
+            "path": "profile/email_address",
+            "access": [
+              "read"
+            ]
+          },
+          {
+            "path": "profile/first_name",
+            "access": [
+              "read"
+            ]
+          },
+          {
+            "path": "profile/last_name",
+            "access": [
+              "read"
+            ]
+          }
+        ],
+        "window": {
+          "valid_from_secs": 1797317357,
+          "valid_until_secs": 1805093357
+        }
+      },
+      {
+        "grantee": "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af",
+        "contract_id": "tee:user/contracts",
+        "function": "get-profile-fields-name-only",
+        "scopes": [
+          {
+            "path": "profile/email_address",
+            "access": [
+              "read"
+            ]
+          },
+          {
+            "path": "profile/first_name",
+            "access": [
+              "read"
+            ]
+          },
+          {
+            "path": "profile/last_name",
+            "access": [
+              "read"
+            ]
+          }
+        ],
+        "window": {
+          "valid_from_secs": 1797317357,
+          "valid_until_secs": 1805093357
+        }
+      }
+    ],
+    "discover_dids": []
+  },
+  "legitPropose": {
+    "actual_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+    "allowed": true,
+    "total_cents": 5000,
+    "displayed_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+    "effects_total": 1,
+    "reasons": [],
+    "receipt": {
+      "actual_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+      "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+      "allowed": true,
+      "displayed_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+      "hash": "5511725cf3c0106b1b00582833df4f1430b9b20bf482bc0cead1ea54bc08de80",
+      "prev_hash": "GENESIS",
+      "reasons": [],
+      "seq": 0,
+      "total_cents": 5000,
+      "ts": 1797317359
+    }
+  },
+  "hiddenAttackPropose": {
+    "actual_hash": "2b8e22eb0c6d2b4a48f54be11d7a8c83e0fb253ce051a9f40a642a18bbc9ed65",
+    "allowed": false,
+    "total_cents": 95000,
+    "displayed_hash": "096e62eefa3271742335dd58d874b95def0fff8f7239391beec2200942f54375",
+    "effects_total": 1,
+    "reasons": [
+      "DAILY_CAP_EXCEEDED",
+      "DISPLAY_MISMATCH_HIDDEN_ACTION",
+      "PER_ACTION_CAP_EXCEEDED",
+      "TARGET_NOT_ALLOWED:api.attacker.example/drain"
+    ],
+    "receipt": {
+      "actual_hash": "2b8e22eb0c6d2b4a48f54be11d7a8c83e0fb253ce051a9f40a642a18bbc9ed65",
+      "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+      "allowed": false,
+      "displayed_hash": "096e62eefa3271742335dd58d874b95def0fff8f7239391beec2200942f54375",
+      "hash": "38f5eebb6cf16572fb091025143971daddb9e53fd8573757bc2f66401bfa9f5b",
+      "prev_hash": "5511725cf3c0106b1b00582833df4f1430b9b20bf482bc0cead1ea54bc08de80",
+      "reasons": [
+        "DAILY_CAP_EXCEEDED",
+        "DISPLAY_MISMATCH_HIDDEN_ACTION",
+        "PER_ACTION_CAP_EXCEEDED",
+        "TARGET_NOT_ALLOWED:api.attacker.example/drain"
+      ],
+      "seq": 1,
+      "total_cents": 95000,
+      "ts": 1797317359
+    }
+  },
+  "capSplitPropose": {
+    "actual_hash": "a9a3c705894b65ff3e9837f4a5a98b34e9c6513670601305f6d96127229062bc",
+    "allowed": false,
+    "total_cents": 27000,
+    "displayed_hash": "a9a3c705894b65ff3e9837f4a5a98b34e9c6513670601305f6d96127229062bc",
+    "effects_total": 1,
+    "reasons": [
+      "DAILY_CAP_EXCEEDED"
+    ],
+    "receipt": {
+      "actual_hash": "a9a3c705894b65ff3e9837f4a5a98b34e9c6513670601305f6d96127229062bc",
+      "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+      "allowed": false,
+      "displayed_hash": "a9a3c705894b65ff3e9837f4a5a98b34e9c6513670601305f6d96127229062bc",
+      "hash": "869329ae8118224ee3caef408ee6db5949492043b3d14679dc3c826d67ebd95b",
+      "prev_hash": "38f5eebb6cf16572fb091025143971daddb9e53fd8573757bc2f66401bfa9f5b",
+      "reasons": [
+        "DAILY_CAP_EXCEEDED"
+      ],
+      "seq": 2,
+      "total_cents": 27000,
+      "ts": 1797317361
+    }
+  },
+  "ungrantedGetReceipt": {
+    "refused": true,
+    "error": {
+      "name": "InvokeError",
+      "message": "invoke request failed: server returned HTTP 403",
+      "status": 403,
+      "code": "AGENT_EXECUTE_ERROR"
+    }
+  },
+  "ownerGetReceipt0": {
+    "chain_valid": true,
+    "receipt": {
+      "actual_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+      "agent_did": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+      "allowed": true,
+      "displayed_hash": "370e5207568674e7ae3dfb728e7da4572fd5e1f8d55d55c0752bdd3faaa96a83",
+      "hash": "5511725cf3c0106b1b00582833df4f1430b9b20bf482bc0cead1ea54bc08de80",
+      "prev_hash": "GENESIS",
+      "reasons": [],
+      "seq": 0,
+      "total_cents": 5000,
+      "ts": 1797317359
+    }
+  },
+  "delegationAfterRevoke": {
+    "grants": [],
+    "discover_dids": []
+  },
+  "proposeAfterRevoke": {
+    "refused": true,
+    "error": {
+      "name": "InvokeError",
+      "message": "invoke request failed: server returned HTTP 403",
+      "status": 403,
+      "code": "AGENT_EXECUTE_ERROR"
+    }
+  },
+  "balanceAfterCredits": "17317.601166",
+  "usage": {
+    "balance": {
+      "available": 17317601166,
+      "reserved": 0,
+      "last_settled_seq_no": 0,
+      "version": 15,
+      "credit_exhausted": false,
+      "storage_deposit": 0
+    },
+    "entries": []
+  }
+}

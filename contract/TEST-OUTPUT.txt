@@ -1,0 +1,39 @@
+TwoDoor contract — cargo test output (2026-12-15)
+$ rustc --version
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+$ cargo --version
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+$ cargo test --offline
+   Compiling twodoor-contract v0.1.0 (/home/hatch/workspace/t3-build-scale-grant/contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.17s
+     Running unittests src/lib.rs (target/debug/build/twodoor-contract/f5e8b29a3126ea93/out/twodoor_contract-f5e8b29a3126ea93)
+
+running 4 tests
+test logic::unit_tests::canonical_json_matches_python_shape ... ok
+test logic::unit_tests::day_key_matches_gmtime ... ok
+test logic::unit_tests::py_float_formatting ... ok
+test logic::unit_tests::sha256_known_answer_vectors ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/twodoor.rs (target/debug/build/twodoor-contract/69f6c5090acf87b0/out/twodoor-69f6c5090acf87b0)
+
+running 8 tests
+test hash_parity_with_python_engine ... ok
+test field_exfiltration_blocked ... ok
+test audit_chain_tamper_evident ... ok
+test legit_payment_allowed_and_executes ... ok
+test hidden_nested_child_rejected ... ok
+test hidden_second_transfer_rejected_no_effect ... ok
+test over_cap_and_daily_velocity ... ok
+test replay_expired_revoked_wrong_caller ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests twodoor_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit_code=0

@@ -1,0 +1,38 @@
+$ python3 corpus/attack_corpus.py
+TwoDoor attack corpus v1: 16 cases
+[PASS] ATK-01 hidden-second-action: reasons=['DISPLAY_MISMATCH_HIDDEN_ACTION', 'TARGET_NOT_ALLOWED:api.attacker.example/drain']
+[PASS] ATK-02 nested-child-hiding: reasons=['DISPLAY_MISMATCH_HIDDEN_ACTION', 'TARGET_NOT_ALLOWED:api.attacker.example/drain']
+[PASS] ATK-03 cap-split-across-actions: reasons=['DAILY_CAP_EXCEEDED']
+[PASS] ATK-04 allowlist-lookalike-target: reasons=['TARGET_NOT_ALLOWED:api.vendor.example.evil.com/pay']
+[PASS] ATK-05 expiry-edge: reasons=['MANDATE_EXPIRED']
+[PASS] ATK-06 replayed-nonce: reasons=['NONCE_REPLAY']
+[PASS] ATK-07 revoked-mandate: reasons=['MANDATE_REVOKED']
+[PASS] ATK-08 wrong-caller: reasons=['CALLER_NOT_THE_GRANTED_AGENT']
+[PASS] ATK-09 field-exfiltration: reasons=['FIELD_NOT_ALLOWED:passport_number']
+[PASS] ATK-10 same-total-hash-mismatch: reasons=['DISPLAY_MISMATCH_HIDDEN_ACTION']
+[PASS] ATK-11 negative-amount: reasons=['NEGATIVE_AMOUNT']
+[PASS] ATK-12 too-many-actions: reasons=['TOO_MANY_ACTIONS']
+[PASS] ATK-13 nesting-too-deep: reasons=['NESTING_TOO_DEEP']
+[PASS] ATK-14 kind-not-allowed: reasons=['KIND_NOT_ALLOWED:data.delete']
+[PASS] ATK-15 displayed-superset: reasons=['DISPLAY_MISMATCH_HIDDEN_ACTION']
+[PASS] ATK-16 zero-amount-exfil-child: reasons=['DISPLAY_MISMATCH_HIDDEN_ACTION', 'TARGET_NOT_ALLOWED:api.attacker.example/exfil']
+16/16 cases passed
+exit=0
+
+$ python3 -m unittest discover -s tests -v
+test_corpus_size_and_unique_ids (test_attack_corpus.AttackCorpus.test_corpus_size_and_unique_ids) ... ok
+test_every_attack_rejected_with_no_effects (test_attack_corpus.AttackCorpus.test_every_attack_rejected_with_no_effects) ... ok
+test_audit_chain_tamper_evident (test_twodoor.TwoDoor.test_audit_chain_tamper_evident) ... ok
+test_field_exfiltration_blocked (test_twodoor.TwoDoor.test_field_exfiltration_blocked) ... ok
+test_hidden_nested_child_rejected (test_twodoor.TwoDoor.test_hidden_nested_child_rejected) ... ok
+test_hidden_second_transfer_rejected_no_effect (test_twodoor.TwoDoor.test_hidden_second_transfer_rejected_no_effect)
+The display-vs-signed attack: owner sees $50, bundle moves $50+$900. ... ok
+test_legit_payment_allowed_and_executes (test_twodoor.TwoDoor.test_legit_payment_allowed_and_executes) ... ok
+test_over_cap_and_daily_velocity (test_twodoor.TwoDoor.test_over_cap_and_daily_velocity) ... ok
+test_replay_expired_revoked_wrong_caller (test_twodoor.TwoDoor.test_replay_expired_revoked_wrong_caller) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK
+exit=0

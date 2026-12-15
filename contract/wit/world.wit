@@ -1,0 +1,32 @@
+// Host packages vendored from Terminal-3/trinity release testnet-v1.0.12
+// via the official agent-vault-starter: host:interfaces@2.4.0 and
+// host:tenant@2.0.0 (tenant-base world). Re-vendor if the release changes.
+package z:twodoor@0.1.0;
+
+// tenant-base only: no HTTP import, so nothing this contract holds can be
+// sent anywhere. TwoDoor decides and receipts; it does not egress.
+world twodoor {
+  import host:tenant/tenant-context@2.0.0;
+  import host:interfaces/logging@2.4.0;
+  import host:interfaces/kv-store@2.4.0;
+
+  export contracts;
+}
+
+interface contracts {
+  record generic-input {
+    input:        option<list<u8>>,
+    user-profile: option<list<u8>>,
+    context:      option<list<u8>>,
+  }
+
+  // Owner stores their mandate. Refused on a delegated call.
+  set-mandate:    func(req: generic-input) -> result<list<u8>, string>;
+  // Agent proposes {displayed, actual, nonce}; enclave verifies recursively
+  // and returns the Decision + receipt seal. Rejections are receipted too.
+  propose:        func(req: generic-input) -> result<list<u8>, string>;
+  // Owner reads one hash-chained audit receipt by seq.
+  get-receipt:    func(req: generic-input) -> result<list<u8>, string>;
+  // Owner revokes the mandate. Refused on a delegated call.
+  revoke-mandate: func(req: generic-input) -> result<list<u8>, string>;
+}

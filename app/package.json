@@ -1,0 +1,19 @@
+{
+  "name": "twodoor-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TwoDoor TypeScript ADK client skeleton for Terminal 3 (T3N)",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "quickstart": "tsx src/quickstart.ts"
+  },
+  "dependencies": {
+    "@terminal3/t3n-sdk": "5.47.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2"
+  }
+}

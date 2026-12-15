@@ -1,0 +1,32 @@
+TwoDoor TS client — local verification output
+date (UTC): 2026-12-15
+node: v24.22.1  npm: 10.9.4
+sdk: @terminal3/t3n-sdk 5.47.1 (exact pin in package.json)
+typescript: 7.0.2  tsx: 4.23.16  @types/node: 26.6.12
+
+=== $ npm run typecheck ===
+
+> twodoor-client@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+
+=== $ env -u T3N_API_KEY npx tsx src/quickstart.ts   (no-key guard; must fail locally, zero network) ===
+T3N_API_KEY is not set. Get a key from the T3 claim page, then export it in your shell (export T3N_API_KEY=...) or put it in a local .env file that you load yourself. The key is an Ethereum private key: never commit it and never paste it into chat/logs.
+exit=1
+
+=== local checks: import guard, malformed key, stub NotYetWired, fetch counter ===
+($ env -u T3N_API_KEY npx tsx /tmp/twodoor-local-check.mts — fetch replaced with a throwing counter)
+import quickstart: did not run main (no output above this line)
+no-key authenticateTenant: threw MissingApiKeyError
+malformed key: threw InvalidApiKeyError (value not echoed: true)
+registerContract: threw NotYetWiredError=true
+grantProposeOnly: threw NotYetWiredError=true
+proposeBundle: threw NotYetWiredError=true
+revokeAll: threw NotYetWiredError=true
+fetchReceipt: threw NotYetWiredError=true
+provisionOrgAgent: threw NotYetWiredError=true
+fetch calls during all local checks: 0
+exit=0
+
+No testnet calls were made: no API key exists yet. Live paths are pending-key (see README).

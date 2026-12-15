@@ -1,0 +1,12 @@
+{
+  "step": "provision org + agent",
+  "timestamp": "2026-12-15T06:45:32.700Z",
+  "tenantDid": "did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6",
+  "orgDid": "did:t3n:dab0e3fd3842ed0bfeaa68e627705c634522f3af",
+  "agentDid": "did:t3n:10023583bf8a6213e4878f5b5de88339c940d7c6",
+  "agentKeyId": "604c330c0a932e69",
+  "fundCredits": 500,
+  "fundLedgerSeq": 30675,
+  "balanceBeforeCredits": "20000",
+  "balanceAfterCredits": "19399.928523"
+}

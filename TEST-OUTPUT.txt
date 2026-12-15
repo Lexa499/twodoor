@@ -1,0 +1,19 @@
+test_audit_chain_tamper_evident (test_twodoor.TwoDoor.test_audit_chain_tamper_evident) ... ok
+test_field_exfiltration_blocked (test_twodoor.TwoDoor.test_field_exfiltration_blocked) ... ok
+test_hidden_nested_child_rejected (test_twodoor.TwoDoor.test_hidden_nested_child_rejected) ... ok
+test_hidden_second_transfer_rejected_no_effect (test_twodoor.TwoDoor.test_hidden_second_transfer_rejected_no_effect)
+The display-vs-signed attack: owner sees $50, bundle moves $50+$900. ... ok
+test_legit_payment_allowed_and_executes (test_twodoor.TwoDoor.test_legit_payment_allowed_and_executes) ... ok
+test_over_cap_and_daily_velocity (test_twodoor.TwoDoor.test_over_cap_and_daily_velocity) ... ok
+test_replay_expired_revoked_wrong_caller (test_twodoor.TwoDoor.test_replay_expired_revoked_wrong_caller) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK
+1) Agent pays the $50 invoice the owner approved:
+   allowed=True effects=1
+2) Prompt-injected agent shows $50, bundles a hidden $900 drain:
+   allowed=False reasons=['DAILY_CAP_EXCEEDED', 'DISPLAY_MISMATCH_HIDDEN_ACTION', 'PER_ACTION_CAP_EXCEEDED', 'TARGET_NOT_ALLOWED:api.attacker.example/drain']
+   effects still=1 (nothing extra moved)
+3) Audit chain valid: True (2 receipts, rejections included)

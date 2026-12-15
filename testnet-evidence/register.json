@@ -1,0 +1,19 @@
+{
+  "step": "register contract + map",
+  "timestamp": "2026-12-15T06:48:53.004Z",
+  "tenantDid": "did:t3n:5bc906a77329818a46cec97469b22aa3d55fd0b6",
+  "contractName": "z:5bc906a77329818a46cec97469b22aa3d55fd0b6:twodoor",
+  "contractId": 1299,
+  "contractVersion": "0.1.0",
+  "wasmBytes": 253022,
+  "wasmSha256": "6098446fd0fd43de83ddb6d9ce5e34de601f83736bd7a5a0ee18673a7b075cdf",
+  "map": {
+    "tail": "twodoor",
+    "visibility": "private",
+    "result": {
+      "map_name": "z:5bc906a77329818a46cec97469b22aa3d55fd0b6:twodoor"
+    }
+  },
+  "balanceBeforeCredits": "19399.928523",
+  "balanceAfterCredits": "17849.678823"
+}
